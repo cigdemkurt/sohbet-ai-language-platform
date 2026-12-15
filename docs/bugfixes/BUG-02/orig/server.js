@@ -1,0 +1,474 @@
+// Sohbet server
+// - Serves index.html
+// - Accounts (email + password), 7-day free trial, Paddle subscriptions
+// - Forwards AI requests to the Google Gemini API, only for users with an active trial or subscription
+// The API keys stay here on the server; they are never sent to the browser.
+// Run: node server.js   (Node 18 or newer, no packages needed)
+
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+// --- load .env (simple KEY=value lines); .env wins over values exported in the shell ---
+const envFile = path.join(__dirname, ".env");
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+}
+const env = (k, d = "") => process.env[k] || d;
+
+const PORT = Number(process.argv[2]) || Number(env("PORT")) || 4317;
+const HOST = env("HOST", "127.0.0.1"); // 127.0.0.1 = only this computer; 0.0.0.0 when hosted online
+const PUBLIC_URL = env("PUBLIC_URL"); // e.g. https://sohbet.example.com (used for secure cookies)
+const SECURE_COOKIE = PUBLIC_URL.startsWith("https://");
+
+const API_KEY = env("GEMINI_API_KEY");
+const MODEL = env("MODEL", "gemini-3.5-flash");
+const FALLBACK_MODEL = env("FALLBACK_MODEL", "gemini-3.5-flash-lite"); // used when MODEL is overloaded
+const THINKING = env("THINKING_LEVEL", "low"); // low = faster answers; set to "" for models without thinking levels
+const TTS_MODEL = env("TTS_MODEL", "gemini-3.8-flash-tts");
+const VOICES = { female: env("TTS_VOICE_FEMALE", "Kore"), male: env("TTS_VOICE_MALE", "Charon") };
+const MAX_TTS_CHARS = 800;
+const MAX_PROMPT_CHARS = 20000;
+// how long to wait for Google before giving up (per model attempt); the page itself gives up after 45 s
+const AI_TIMEOUT_MS = Number(env("AI_TIMEOUT_MS")) || 20000;
+const TTS_TIMEOUT_MS = Number(env("TTS_TIMEOUT_MS")) || 20000;
+const RATE_LIMIT = Number(env("RATE_LIMIT_PER_MIN")) || 20; // AI requests per minute per user
+const DAILY_LIMIT = Number(env("DAILY_LIMIT_PER_USER")) || 300; // AI requests per day per user (protects your Gemini bill)
+const TRIAL_DAYS = Number(env("TRIAL_DAYS")) || 7;
+const TRIAL_DAILY_MESSAGES = Number(env("TRIAL_DAILY_MESSAGES")) || 30; // chat messages a trial user may send per day
+
+const PADDLE_ENV = env("PADDLE_ENV", "sandbox") === "production" ? "production" : "sandbox";
+const PADDLE_API = PADDLE_ENV === "production" ? "https://api.paddle.com" : "https://sandbox-api.paddle.com";
+const PADDLE = {
+  clientToken: env("PADDLE_CLIENT_TOKEN"),
+  apiKey: env("PADDLE_API_KEY"),
+  webhookSecret: env("PADDLE_WEBHOOK_SECRET"),
+  prices: {
+    monthly: env("PADDLE_PRICE_MONTHLY"),
+    quarterly: env("PADDLE_PRICE_QUARTERLY"),
+    yearly: env("PADDLE_PRICE_YEARLY"),
+  },
+};
+const ACTIVE_STATUSES = new Set(["active", "trialing", "past_due"]); // past_due: Paddle is still retrying the card
+
+// --- storage: one JSON file, written atomically ---
+const DATA_DIR = path.join(__dirname, "data");
+const DB_FILE = path.join(DATA_DIR, "users.json");
+fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+let db = { users: {} };
+if (fs.existsSync(DB_FILE)) db = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+function save() {
+  const tmp = DB_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(db, null, 1), { mode: 0o600 });
+  fs.renameSync(tmp, DB_FILE);
+}
+const byEmail = (email) => Object.values(db.users).find((u) => u.email === email);
+
+// --- session secret: from .env, or generated once and kept in data/ ---
+let SESSION_SECRET = env("SESSION_SECRET");
+if (!SESSION_SECRET) {
+  const f = path.join(DATA_DIR, "session-secret");
+  if (!fs.existsSync(f)) fs.writeFileSync(f, crypto.randomBytes(32).toString("hex"), { mode: 0o600 });
+  SESSION_SECRET = fs.readFileSync(f, "utf8").trim();
+}
+
+// --- passwords ---
+function hashPassword(pw, salt = crypto.randomBytes(16).toString("hex")) {
+  return { salt, hash: crypto.scryptSync(pw, salt, 64).toString("hex") };
+}
+function checkPassword(pw, user) {
+  const a = Buffer.from(hashPassword(pw, user.salt).hash, "hex");
+  const b = Buffer.from(user.hash, "hex");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// --- signed session cookie ---
+const SESSION_DAYS = 30;
+const sign = (s) => crypto.createHmac("sha256", SESSION_SECRET).update(s).digest("base64url");
+function makeCookie(userId) {
+  const exp = Date.now() + SESSION_DAYS * 864e5;
+  const v = `${userId}.${exp}`;
+  return cookieHeader(`${v}.${sign(v)}`, SESSION_DAYS * 86400);
+}
+function cookieHeader(value, maxAge) {
+  return `sid=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${SECURE_COOKIE ? "; Secure" : ""}`;
+}
+function currentUser(req) {
+  const m = String(req.headers.cookie || "").match(/(?:^|;\s*)sid=([^;]+)/);
+  if (!m) return null;
+  const [id, exp, sig] = m[1].split(".");
+  if (!id || !exp || !sig) return null;
+  const good = sign(`${id}.${exp}`);
+  if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
+  if (Number(exp) < Date.now()) return null;
+  return db.users[id] || null;
+}
+
+function hasAccess(u) {
+  if (u.trialEndsAt > Date.now()) return true;
+  return !!(u.sub && ACTIVE_STATUSES.has(u.sub.status));
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const isPaid = (u) => !!(u.sub && ACTIVE_STATUSES.has(u.sub.status));
+function trialMessagesLeft(u) {
+  if (isPaid(u)) return null; // no trial limit for subscribers
+  const used = u.trialUsage && u.trialUsage.day === today() ? u.trialUsage.count : 0;
+  return Math.max(0, TRIAL_DAILY_MESSAGES - used);
+}
+function publicUser(u) {
+  return {
+    trialMessagesLeft: trialMessagesLeft(u),
+    trialDailyMessages: TRIAL_DAILY_MESSAGES,
+    email: u.email,
+    access: hasAccess(u),
+    trialEndsAt: u.trialEndsAt,
+    subscription: u.sub ? { status: u.sub.status, plan: u.sub.plan, renewsAt: u.sub.renewsAt } : null,
+  };
+}
+
+// --- small in-memory rate limiter ---
+const hits = new Map();
+function limited(key, max, windowMs = 60000) {
+  const now = Date.now();
+  const list = (hits.get(key) || []).filter((t) => now - t < windowMs);
+  list.push(now);
+  hits.set(key, list);
+  return list.length > max;
+}
+function overDailyLimit(u) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (!u.usage || u.usage.day !== day) u.usage = { day, count: 0 };
+  u.usage.count++;
+  return u.usage.count > DAILY_LIMIT;
+}
+
+// --- http helpers ---
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+};
+function send(res, status, body, type = "application/json; charset=utf-8", extra = {}) {
+  res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store", ...SECURITY_HEADERS, ...extra });
+  res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > limit) { reject(Object.assign(new Error("too_large"), { status: 413 })); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", reject);
+  });
+}
+async function readJson(req, limit = 16 * 1024) {
+  if (!String(req.headers["content-type"] || "").includes("application/json")) {
+    throw Object.assign(new Error("json_only"), { status: 415 });
+  }
+  try { return JSON.parse(await readBody(req, limit)); }
+  catch (e) { if (e.status) throw e; throw Object.assign(new Error("bad_json"), { status: 400 }); }
+}
+const ipOf = (req) => req.socket.remoteAddress || "local";
+
+// --- Gemini ---
+async function askGemini(prompt) {
+  try {
+    return await askModel(MODEL, prompt);
+  } catch (e) {
+    // Google says the model is overloaded (503) or rate-limited (429), or it didn't answer in time: try the fallback model once
+    if (!e.retryable || !FALLBACK_MODEL || FALLBACK_MODEL === MODEL) throw e.public || e;
+    console.log(`${MODEL} busy, using ${FALLBACK_MODEL}`);
+    try { return await askModel(FALLBACK_MODEL, prompt); } catch (e2) { throw e2.public || e2; }
+  }
+}
+async function askModel(model, prompt) {
+  try {
+    return await askModelOnce(model, prompt);
+  } catch (e) {
+    if (e.public) throw e; // an answer from Google that was an error: already sorted out
+    // no answer within AI_TIMEOUT_MS, or the connection to Google failed
+    console.error("Gemini request failed", model, e.name === "TimeoutError" || e.name === "AbortError" ? `no answer in ${AI_TIMEOUT_MS} ms` : e.message);
+    const pub = Object.assign(new Error("timeout"), { status: 504, code: "timeout" });
+    throw Object.assign(new Error("gemini"), { retryable: true, public: pub });
+  }
+}
+async function askModelOnce(model, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const r = await fetch(url, {
+    signal: AbortSignal.timeout(AI_TIMEOUT_MS), // also covers reading the answer
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      // the page always expects JSON; thinking tokens count toward maxOutputTokens, so leave room
+      generationConfig: {
+        maxOutputTokens: 8192,
+        responseMimeType: "application/json",
+        ...(THINKING ? { thinkingConfig: { thinkingLevel: THINKING } } : {}),
+      },
+    }),
+  });
+  if (!r.ok) {
+    const detail = await r.text().catch(() => "");
+    console.error("Gemini API error", model, r.status, detail.slice(0, 300));
+    // 429/503 from Google = quota used up or model overloaded: tell the page "busy", not "you sent too much"
+    const busy = r.status === 429 || r.status === 503;
+    const pub = busy ? Object.assign(new Error("busy"), { status: 503, code: "busy" }) : Object.assign(new Error("api"), { status: 502 });
+    throw Object.assign(new Error("gemini"), { retryable: busy, public: pub });
+  }
+  const data = await r.json();
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  return parts.map((p) => p.text || "").join("");
+}
+
+// --- Gemini text-to-speech (real Turkish pronunciation) ---
+const ttsCache = new Map(); // voice|text -> { type, buf }; the same sentences are often replayed
+function wav(pcm, rate = 24000) {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0); h.writeUInt32LE(36 + pcm.length, 4); h.write("WAVE", 8);
+  h.write("fmt ", 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+  h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+async function speakGemini(text, voiceName) {
+  const key = voiceName + "|" + text;
+  if (ttsCache.has(key)) return ttsCache.get(key);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`;
+  let r, data;
+  try {
+    r = await fetch(url, {
+      signal: AbortSignal.timeout(TTS_TIMEOUT_MS), // also covers reading the answer
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+        },
+      }),
+    });
+    if (r.ok) data = await r.json();
+  } catch (e) {
+    // no answer within TTS_TIMEOUT_MS, or the connection to Google failed: the page shows "listening is busy"
+    console.error("Gemini TTS request failed", e.name === "TimeoutError" || e.name === "AbortError" ? `no answer in ${TTS_TIMEOUT_MS} ms` : e.message);
+    throw Object.assign(new Error("busy"), { status: 503, code: "busy" });
+  }
+  if (!r.ok) {
+    console.error("Gemini TTS error", r.status, (await r.text().catch(() => "")).slice(0, 300));
+    throw r.status === 429 ? Object.assign(new Error("busy"), { status: 503, code: "busy" }) : Object.assign(new Error("tts"), { status: 502 });
+  }
+  const audio = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+  if (!audio) throw Object.assign(new Error("tts_empty"), { status: 502 });
+  let buf = Buffer.from(audio.data, "base64");
+  let type = String(audio.mimeType || "").toLowerCase();
+  if (!type.startsWith("audio/wav") && !type.startsWith("audio/mpeg") && !type.startsWith("audio/ogg")) {
+    const rate = Number((type.match(/rate=(\d+)/) || [])[1]) || 24000; // raw 16-bit PCM
+    buf = wav(buf, rate);
+    type = "audio/wav";
+  }
+  const out = { type, buf };
+  ttsCache.set(key, out);
+  if (ttsCache.size > 500) ttsCache.delete(ttsCache.keys().next().value);
+  return out;
+}
+
+// --- Paddle ---
+function planOf(priceId) {
+  return Object.keys(PADDLE.prices).find((k) => PADDLE.prices[k] === priceId) || null;
+}
+function verifyPaddle(raw, header) {
+  if (!PADDLE.webhookSecret || !header) return false;
+  const parts = Object.fromEntries(String(header).split(";").map((p) => p.split("=")));
+  const ts = Number(parts.ts);
+  if (!ts || !parts.h1 || Math.abs(Date.now() / 1000 - ts) > 300) return false;
+  const good = crypto.createHmac("sha256", PADDLE.webhookSecret).update(`${ts}:${raw}`).digest("hex");
+  return parts.h1.length === good.length && crypto.timingSafeEqual(Buffer.from(parts.h1), Buffer.from(good));
+}
+function applySubscriptionEvent(evt) {
+  const s = evt.data || {};
+  let u = db.users[s.custom_data?.userId];
+  if (!u) u = Object.values(db.users).find((x) => x.sub && (x.sub.id === s.id || x.sub.customerId === s.customer_id));
+  if (!u) { console.warn("Paddle event for unknown user", evt.event_type, s.id); return; }
+  // ignore events older than the one we already applied
+  if (u.sub && u.sub.id === s.id && u.sub.occurredAt && evt.occurred_at < u.sub.occurredAt) return;
+  const priceId = s.items?.[0]?.price?.id;
+  u.sub = {
+    id: s.id,
+    customerId: s.customer_id,
+    status: s.status,
+    plan: planOf(priceId),
+    renewsAt: s.current_billing_period?.ends_at || null,
+    occurredAt: evt.occurred_at,
+  };
+  save();
+  console.log(`Subscription ${s.status} for ${u.email} (${u.sub.plan || priceId})`);
+}
+async function portalUrl(u) {
+  const r = await fetch(`${PADDLE_API}/customers/${encodeURIComponent(u.sub.customerId)}/portal-sessions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${PADDLE.apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ subscription_ids: [u.sub.id] }),
+  });
+  if (!r.ok) {
+    console.error("Paddle portal error", r.status, (await r.text().catch(() => "")).slice(0, 300));
+    throw Object.assign(new Error("portal"), { status: 502 });
+  }
+  const j = await r.json();
+  return j.data?.urls?.general?.overview;
+}
+
+// --- routes ---
+const PAGE = path.join(__dirname, "index.html");
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const routes = {
+  "GET /api/config": async () => ({
+    paddle: PADDLE.clientToken ? { token: PADDLE.clientToken, env: PADDLE_ENV, prices: PADDLE.prices } : null,
+    trialDays: TRIAL_DAYS,
+  }),
+
+  "GET /api/me": async (req) => {
+    const u = currentUser(req);
+    if (!u) return [401, { error: "login" }];
+    return { id: u.id, ...publicUser(u) };
+  },
+
+  "POST /api/signup": async (req, res) => {
+    if (limited("auth:" + ipOf(req), 10)) return [429, { error: "rate_limited" }];
+    const { email, password } = await readJson(req);
+    const e = String(email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(e) || e.length > 200) return [400, { error: "bad_email" }];
+    if (typeof password !== "string" || password.length < 8 || password.length > 200) return [400, { error: "weak_password" }];
+    if (byEmail(e)) return [409, { error: "exists" }];
+    const id = crypto.randomUUID();
+    const now = Date.now();
+    db.users[id] = { id, email: e, ...hashPassword(password), createdAt: now, trialEndsAt: now + TRIAL_DAYS * 864e5, sub: null };
+    save();
+    res.setHeader("Set-Cookie", makeCookie(id));
+    return { id, ...publicUser(db.users[id]) };
+  },
+
+  "POST /api/login": async (req, res) => {
+    if (limited("auth:" + ipOf(req), 10)) return [429, { error: "rate_limited" }];
+    const { email, password } = await readJson(req);
+    const u = byEmail(String(email || "").trim().toLowerCase());
+    if (!u || typeof password !== "string" || !checkPassword(password, u)) return [401, { error: "wrong_login" }];
+    res.setHeader("Set-Cookie", makeCookie(u.id));
+    return { id: u.id, ...publicUser(u) };
+  },
+
+  "POST /api/logout": async (req, res) => {
+    res.setHeader("Set-Cookie", cookieHeader("", 0));
+    return { ok: true };
+  },
+
+  "POST /api/portal": async (req) => {
+    const u = currentUser(req);
+    if (!u) return [401, { error: "login" }];
+    if (!u.sub || !PADDLE.apiKey) return [400, { error: "no_subscription" }];
+    return { url: await portalUrl(u) };
+  },
+
+  "POST /api/paddle/webhook": async (req) => {
+    const raw = await readBody(req, 256 * 1024);
+    if (!verifyPaddle(raw, req.headers["paddle-signature"])) return [401, { error: "bad_signature" }];
+    const evt = JSON.parse(raw);
+    if (String(evt.event_type).startsWith("subscription.")) applySubscriptionEvent(evt);
+    return { ok: true };
+  },
+
+  "POST /api/ask": async (req) => {
+    const u = currentUser(req);
+    if (!u) return [401, { error: "login" }];
+    if (!hasAccess(u)) return [402, { error: "subscribe" }];
+    if (!API_KEY) return [503, { error: "no_key" }];
+    if (limited("ask:" + u.id, RATE_LIMIT)) return [429, { error: "rate_limited" }];
+    if (overDailyLimit(u)) return [429, { error: "daily_limit" }];
+    const { prompt, kind } = await readJson(req, 64 * 1024);
+    if (typeof prompt !== "string" || !prompt.trim() || prompt.length > MAX_PROMPT_CHARS) {
+      return [400, { error: "bad_prompt" }];
+    }
+    // trial users: only the chat messages they send count toward the daily trial limit
+    const countsForTrial = kind === "chat" && !isPaid(u);
+    if (countsForTrial) {
+      if (trialMessagesLeft(u) <= 0) return [429, { error: "trial_limit" }];
+      if (!u.trialUsage || u.trialUsage.day !== today()) u.trialUsage = { day: today(), count: 0 };
+      u.trialUsage.count++;
+      save();
+    }
+    try {
+      return { text: await askGemini(prompt), trialMessagesLeft: trialMessagesLeft(u) };
+    } catch (e) {
+      if (countsForTrial) { u.trialUsage.count--; save(); } // a failed answer doesn't use up a message
+      throw e;
+    }
+  },
+};
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  if (req.method === "POST" && url.pathname === "/api/tts") {
+    try {
+      const u = currentUser(req);
+      if (!u) return send(res, 401, { error: "login" });
+      if (!hasAccess(u)) return send(res, 402, { error: "subscribe" });
+      if (!API_KEY) return send(res, 503, { error: "no_key" });
+      const { text, voice } = await readJson(req);
+      const t = String(text || "").trim();
+      if (!t || t.length > MAX_TTS_CHARS) return send(res, 400, { error: "bad_text" });
+      const voiceName = VOICES[voice] || VOICES.female;
+      if (!ttsCache.has(voiceName + "|" + t)) {
+        if (limited("tts:" + u.id, RATE_LIMIT)) return send(res, 429, { error: "rate_limited" });
+        if (overDailyLimit(u)) return send(res, 429, { error: "daily_limit" });
+      }
+      const { type, buf } = await speakGemini(t, voiceName);
+      return send(res, 200, buf, type);
+    } catch (e) {
+      if (!e.status) console.error(e);
+      return send(res, e.status || 500, { error: e.code || "failed" });
+    }
+  }
+
+  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
+    fs.readFile(PAGE, (err, html) => {
+      if (err) return send(res, 500, { error: "page_missing" });
+      send(res, 200, html, "text/html; charset=utf-8");
+    });
+    return;
+  }
+
+  const handler = routes[`${req.method} ${url.pathname}`];
+  if (!handler) return send(res, 404, { error: "not_found" });
+  try {
+    const out = await handler(req, res);
+    const [status, body] = Array.isArray(out) ? out : [200, out];
+    send(res, status, body);
+  } catch (e) {
+    if (!e.status) console.error(e);
+    // never leak internal details or keys to the browser
+    send(res, e.status || 500, { error: e.code || "failed" });
+  }
+});
+
+server.on("error", (e) => {
+  if (e.code === "EADDRINUSE") console.error(`Port ${PORT} is already used by another program. Try another one, e.g.: node server.js ${PORT + 1}`);
+  else console.error(e.message);
+  process.exit(1);
+});
+server.listen(PORT, HOST, () => {
+  console.log(`Sohbet is running: http://${HOST === "0.0.0.0" ? "127.0.0.1" : HOST}:${PORT}  (keep this window open)`);
+  if (!API_KEY) console.log("Note: no GEMINI_API_KEY found. The AI tutor won't answer until you add it to .env");
+  if (!PADDLE.clientToken) console.log("Note: Paddle is not set up yet. Sign-up and the free trial work; paid plans appear once the PADDLE_* lines in .env are filled in.");
+});

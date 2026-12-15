@@ -1,0 +1,76 @@
+--- docs/bugfixes/BUG-02/orig/server.js	2026-12-15 19:00:23.041244437 +0300
++++ server.js	2026-12-15 19:05:41.594200027 +0300
+@@ -27,7 +27,8 @@
+ 
+ const API_KEY = env("GEMINI_API_KEY");
+ const MODEL = env("MODEL", "gemini-3.5-flash");
+-const FALLBACK_MODEL = env("FALLBACK_MODEL", "gemini-3.5-flash-lite"); // used when MODEL is overloaded
++// used once when MODEL has a temporary problem; a different generation from MODEL, so one demand spike rarely hits both
++const FALLBACK_MODEL = env("FALLBACK_MODEL", "gemini-3.1-flash-lite");
+ const THINKING = env("THINKING_LEVEL", "low"); // low = faster answers; set to "" for models without thinking levels
+ const TTS_MODEL = env("TTS_MODEL", "gemini-3.8-flash-tts");
+ const VOICES = { female: env("TTS_VOICE_FEMALE", "Kore"), male: env("TTS_VOICE_MALE", "Charon") };
+@@ -36,6 +37,9 @@
+ // how long to wait for Google before giving up (per model attempt); the page itself gives up after 45 s
+ const AI_TIMEOUT_MS = Number(env("AI_TIMEOUT_MS")) || 20000;
+ const TTS_TIMEOUT_MS = Number(env("TTS_TIMEOUT_MS")) || 20000;
++// pause before the single retry on FALLBACK_MODEL (0–3000 ms; 20 s + pause + 20 s stays under the page's 45 s)
++const RETRY_DELAY_MS = Math.min(3000, Math.max(0, Number(env("RETRY_DELAY_MS", "1000")) || 0));
++const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]); // Google errors worth one retry
+ const RATE_LIMIT = Number(env("RATE_LIMIT_PER_MIN")) || 20; // AI requests per minute per user
+ const DAILY_LIMIT = Number(env("DAILY_LIMIT_PER_USER")) || 300; // AI requests per day per user (protects your Gemini bill)
+ const TRIAL_DAYS = Number(env("TRIAL_DAYS")) || 7;
+@@ -180,14 +184,20 @@
+ const ipOf = (req) => req.socket.remoteAddress || "local";
+ 
+ // --- Gemini ---
+-async function askGemini(prompt) {
++// At most two Gemini calls per request: MODEL, then (only for a temporary problem) one retry on FALLBACK_MODEL.
++// stillWanted() says whether the page is still waiting; if it has gone, the retry is skipped (nobody would see the answer).
++async function askGemini(prompt, stillWanted = () => true) {
+   try {
+     return await askModel(MODEL, prompt);
+   } catch (e) {
+-    // Google says the model is overloaded (503) or rate-limited (429), or it didn't answer in time: try the fallback model once
+-    if (!e.retryable || !FALLBACK_MODEL || FALLBACK_MODEL === MODEL) throw e.public || e;
+-    console.log(`${MODEL} busy, using ${FALLBACK_MODEL}`);
+-    try { return await askModel(FALLBACK_MODEL, prompt); } catch (e2) { throw e2.public || e2; }
++    // retryable = overloaded, rate-limited, temporary Google error, no answer in time, connection failed (see askModelOnce)
++    // a bad request (400 etc.) is not retried: it would fail the same way and cost money
++    if (!e.retryable) throw e.public || e;
++    const retryModel = FALLBACK_MODEL || MODEL;
++    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
++    if (!stillWanted()) throw e.public || e;
++    console.log(`${MODEL} unavailable, retrying once with ${retryModel}`);
++    try { return await askModel(retryModel, prompt); } catch (e2) { throw e2.public || e2; }
+   }
+ }
+ async function askModel(model, prompt) {
+@@ -218,10 +228,13 @@
+     }),
+   });
+   if (!r.ok) {
+-    const detail = await r.text().catch(() => "");
+-    console.error("Gemini API error", model, r.status, detail.slice(0, 300));
+-    // 429/503 from Google = quota used up or model overloaded: tell the page "busy", not "you sent too much"
+-    const busy = r.status === 429 || r.status === 503;
++    // log only Google's short status word (e.g. UNAVAILABLE), not the error text, which could quote the learner's message
++    const raw = await r.text().catch(() => "");
++    let word = "";
++    try { word = String(JSON.parse(raw)?.error?.status || ""); } catch (_) {}
++    console.error("Gemini API error", model, r.status, word.slice(0, 40));
++    // 429 (quota/rate limit), 500/502/503/504 (Google-side, usually temporary): tell the page "busy", and allow one retry
++    const busy = TRANSIENT_STATUSES.has(r.status);
+     const pub = busy ? Object.assign(new Error("busy"), { status: 503, code: "busy" }) : Object.assign(new Error("api"), { status: 502 });
+     throw Object.assign(new Error("gemini"), { retryable: busy, public: pub });
+   }
+@@ -408,7 +421,8 @@
+       save();
+     }
+     try {
+-      return { text: await askGemini(prompt), trialMessagesLeft: trialMessagesLeft(u) };
++      // the page closed or gave up (its socket is gone): askGemini then skips its retry
++      return { text: await askGemini(prompt, () => !req.socket.destroyed), trialMessagesLeft: trialMessagesLeft(u) };
+     } catch (e) {
+       if (countsForTrial) { u.trialUsage.count--; save(); } // a failed answer doesn't use up a message
+       throw e;

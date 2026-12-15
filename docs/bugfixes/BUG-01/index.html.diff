@@ -1,0 +1,55 @@
+--- BUG-01/orig/index.html	2026-12-15 18:48:34.399029065 +0300
++++ BUG-02/orig/index.html	2026-12-15 19:00:23.041244437 +0300
+@@ -1503,16 +1503,19 @@
+   claude.use("dictation").then(bindDict).catch(()=>{});
+ }else{
+   /* standalone: AI through the local server, voice through the browser */
++  /* never wait forever: the server tries two models for up to 20 s each, so give up after 45 s */
++  const giveUpAfter=ms=>{if(window.AbortSignal&&AbortSignal.timeout)return AbortSignal.timeout(ms);
++    const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+   const local=async p=>{
+-    let r;
+-    try{r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p,kind:askKind})})}
+-    catch(e){throw {code:"unavailable"}}
++    let r,j;
++    try{r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p,kind:askKind}),signal:giveUpAfter(45000)})}
++    catch(e){throw {code:e&&(e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"unavailable"}}
+     if(r.status===401||r.status===402){if(window.sohbetGate)window.sohbetGate.refresh();throw {code:r.status===401?"login":"subscribe"}}
+     if(r.status===429){const j=await r.json().catch(()=>({}));
+       if(j.error==="trial_limit"&&window.sohbetGate)window.sohbetGate.trialLimit();
+       throw {code:j.error==="daily_limit"||j.error==="trial_limit"?j.error:"rate_limited"}}
+-    if(!r.ok){const j=await r.json().catch(()=>({}));throw {code:j.error==="busy"?"busy":j.error==="no_key"?"no_key":"server"}}
+-    const j=await r.json();
++    if(!r.ok){const j=await r.json().catch(()=>({}));throw {code:j.error==="busy"?"busy":j.error==="timeout"?"timeout":j.error==="no_key"?"no_key":"server"}}
++    try{j=await r.json()}catch(e){throw {code:e&&(e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"server"}}
+     if(typeof j.trialMessagesLeft==="number"&&window.sohbetGate)window.sohbetGate.left(j.trialMessagesLeft);
+     return {text:String(j.text||""),truncated:false};
+   };
+@@ -1533,13 +1536,15 @@
+     let url=voiceCache.get(key);
+     if(!url){
+       let r;
+-      try{r=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice})})}
+-      catch(e){return browserSpeak(text,o)}
++      const late=e=>e&&(e.name==="TimeoutError"||e.name==="AbortError");
++      try{r=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice}),signal:giveUpAfter(25000)})}
++      catch(e){if(late(e))return toast(errText({code:"busy_voice"}));return browserSpeak(text,o)}
+       if(r.status===401||r.status===402){if(window.sohbetGate)window.sohbetGate.refresh();return}
+       if(!r.ok){const j=await r.json().catch(()=>({}));
+         if(j.error==="busy"||j.error==="daily_limit"||j.error==="rate_limited")return toast(errText({code:j.error==="busy"?"busy_voice":j.error}));
+         return browserSpeak(text,o)}
+-      url=URL.createObjectURL(await r.blob());voiceCache.set(key,url);
++      let b;try{b=await r.blob()}catch(e){return toast(errText({code:"busy_voice"}))}
++      url=URL.createObjectURL(b);voiceCache.set(key,url);
+     }
+     const a=new Audio(url);a.playbackRate=(o&&o.rate)||1;playing=a;
+     await new Promise(res=>{a.onended=a.onerror=res;a.play().catch(res)});
+@@ -1567,7 +1572,7 @@
+   try{return parse(await sample.json(p,{cache:false}))}
+   catch(e){if(e&&e.code)throw e;return parse(await sample(p,{cache:false}))}
+ }
+-function errText(e){return e&&e.code==="busy"?"Your tutor is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="busy_voice"?"Listening is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="login"?"Please log in to keep practising.":e&&e.code==="subscribe"?"Your free trial has ended. Choose a plan to keep practising.":e&&e.code==="trial_limit"?"You\u2019ve used all "+((window.sohbetGate&&window.sohbetGate.daily())||30)+" of today\u2019s free trial messages. They refill tomorrow \u2014 or choose a plan to keep talking now.":e&&e.code==="daily_limit"?"You\u2019ve reached today\u2019s practice limit. Come back tomorrow!":e&&e.code==="rate_limited"?"Too many requests at once. Wait a moment and try again.":e&&e.code==="not_granted"?"The tutor needs your permission to answer. Allow it and try again.":e&&e.code==="no_key"?"The server has no API key. Add GEMINI_API_KEY to the .env file and restart it.":e&&e.code==="unavailable"?"The AI tutor isn't connected. Start the server with: node server.js, then open http://localhost:4317.":"Something went wrong. Please try again."}
++function errText(e){return e&&e.code==="timeout"?"Your tutor took too long to answer. Please try again.":e&&e.code==="busy"?"Your tutor is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="busy_voice"?"Listening is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="login"?"Please log in to keep practising.":e&&e.code==="subscribe"?"Your free trial has ended. Choose a plan to keep practising.":e&&e.code==="trial_limit"?"You\u2019ve used all "+((window.sohbetGate&&window.sohbetGate.daily())||30)+" of today\u2019s free trial messages. They refill tomorrow \u2014 or choose a plan to keep talking now.":e&&e.code==="daily_limit"?"You\u2019ve reached today\u2019s practice limit. Come back tomorrow!":e&&e.code==="rate_limited"?"Too many requests at once. Wait a moment and try again.":e&&e.code==="not_granted"?"The tutor needs your permission to answer. Allow it and try again.":e&&e.code==="no_key"?"The server has no API key. Add GEMINI_API_KEY to the .env file and restart it.":e&&e.code==="unavailable"?"The AI tutor isn't connected. Start the server with: node server.js, then open http://localhost:4317.":"Something went wrong. Please try again."}
+ function speak(t){if(tts)tts.speak(t,{language:"tr",rate:LV.indexOf(lvl())<2?0.85:1}).catch(()=>{})}
+ const lvl=()=>$("level").value,lang=()=>$("lang").value;
+ 

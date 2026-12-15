@@ -1,0 +1,5728 @@
+{
+  "schemaVersion": 1,
+  "reducedMotion": false,
+  "viewport": {
+    "width": 1000,
+    "height": 760
+  },
+  "region": [
+    88,
+    275.671875,
+    240.125,
+    48.796875
+  ],
+  "setup": [],
+  "interaction": [
+    {
+      "click": ".gtabs button[data-m=login]"
+    }
+  ],
+  "durationMs": 340,
+  "animations": [
+    {
+      "end": 340,
+      "kind": "transition",
+      "properties": [
+        "transform"
+      ],
+      "delay": 0,
+      "duration": 340,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "iterations": 1,
+      "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+      "pseudo": null,
+      "origin": 0,
+      "playbackRate": 1,
+      "wallDuration": 340
+    },
+    {
+      "end": 340,
+      "kind": "transition",
+      "properties": [
+        "width"
+      ],
+      "delay": 0,
+      "duration": 340,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "iterations": 1,
+      "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+      "pseudo": null,
+      "origin": 0,
+      "playbackRate": 1,
+      "wallDuration": 340
+    },
+    {
+      "end": 200,
+      "kind": "transition",
+      "properties": [
+        "color"
+      ],
+      "delay": 0,
+      "duration": 200,
+      "easing": "ease",
+      "iterations": 1,
+      "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+      "pseudo": null,
+      "origin": 0,
+      "playbackRate": 1,
+      "wallDuration": 200
+    },
+    {
+      "end": 200,
+      "kind": "transition",
+      "properties": [
+        "color"
+      ],
+      "delay": 0,
+      "duration": 200,
+      "easing": "ease",
+      "iterations": 1,
+      "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+      "pseudo": null,
+      "origin": 0,
+      "playbackRate": 1,
+      "wallDuration": 200
+    }
+  ],
+  "baselineDurationMs": null,
+  "frames": [
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            94.875,
+            880,
+            570.25
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            94.875,
+            880,
+            570.25
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            247.671875,
+            880,
+            417.453125
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            247.671875,
+            880,
+            417.453125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            275.671875,
+            420,
+            361.453125
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            275.671875,
+            420,
+            361.453125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            275.671875,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            275.671875,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            92,
+            279.671875,
+            149,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            279.671875,
+            149,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            279.671875,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            279.671875,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            279.671875,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            279.671875,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        113,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 0,
+      "timeMs": 0.0,
+      "phase": "before",
+      "image": "frame-00.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            92,
+            298.515625,
+            149,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 1,
+      "timeMs": 0.0,
+      "phase": "first",
+      "image": "frame-01.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            196.96044921875,
+            298.515625,
+            100.96875,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            196.96044921875,
+            298.515625,
+            100.96875,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 2,
+      "timeMs": 56.665,
+      "phase": "middle",
+      "image": "frame-02.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            230.1381378173828,
+            298.515625,
+            85.79685974121094,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            230.1381378173828,
+            298.515625,
+            85.79685974121094,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 3,
+      "timeMs": 113.33,
+      "phase": "middle",
+      "image": "frame-03.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            240.68170166015625,
+            298.515625,
+            80.96875,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            240.68170166015625,
+            298.515625,
+            80.96875,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 4,
+      "timeMs": 169.995,
+      "phase": "middle",
+      "image": "frame-04.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            244.04469299316406,
+            298.515625,
+            79.42185974121094,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            244.04469299316406,
+            298.515625,
+            79.42185974121094,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 5,
+      "timeMs": 226.66,
+      "phase": "middle",
+      "image": "frame-05.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            244.9060821533203,
+            298.515625,
+            79.03123474121094,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            244.9060821533203,
+            298.515625,
+            79.03123474121094,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 6,
+      "timeMs": 283.325,
+      "phase": "middle",
+      "image": "frame-06.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            245,
+            298.515625,
+            79,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245,
+            298.515625,
+            79,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 7,
+      "timeMs": 339.99,
+      "phase": "last",
+      "image": "frame-07.png"
+    },
+    {
+      "elements": [
+        {
+          "id": 1,
+          "ancestors": [],
+          "selector": "html:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "root",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n",
+          "children": [
+            2,
+            3
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 3,
+          "ancestors": [
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            1030.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 5,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            13
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 13,
+          "ancestors": [
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1)",
+          "box": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            351.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n    \n    \n  ",
+          "children": [
+            14,
+            15,
+            16
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 15,
+          "ancestors": [
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2)",
+          "box": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            62,
+            440,
+            259.578125
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n      \n      \n    ",
+          "children": [
+            19,
+            20
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 20,
+          "ancestors": [
+            15,
+            13,
+            5,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > header:nth-child(2) > div:nth-child(1) > div:nth-child(2) > p:nth-child(2)",
+          "box": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "opacity": 1,
+          "clip": [
+            50,
+            247.1875,
+            440,
+            74.390625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "One Turkish word, four pieces: “you’ll be able to speak.” Practise real conversations with an AI tutor that corrects you as you go.",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 10,
+          "ancestors": [
+            3,
+            1
+          ],
+          "selector": "#gate",
+          "box": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            1000,
+            760
+          ],
+          "clipPath": "none",
+          "zIndex": "50",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n  \n",
+          "children": [
+            98
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 98,
+          "ancestors": [
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+          "box": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            113.71875,
+            880,
+            532.5625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n    \n\n    \n\n    \n    \n\n    \n    \n  ",
+          "children": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 102,
+          "ancestors": [
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+          "box": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            60,
+            266.515625,
+            880,
+            379.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.25) 0px 20px 60px 0px",
+          "entranceReplay": false,
+          "content": "\n      \n    ",
+          "children": [
+            109
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 109,
+          "ancestors": [
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "#authForm",
+          "box": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            420,
+            323.765625
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n        \n        \n        \n        \n        \n        \n      ",
+          "children": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 110,
+          "ancestors": [
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+          "box": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            88,
+            294.515625,
+            240.125,
+            48.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "\n          \n          \n        ",
+          "children": [
+            116,
+            117,
+            118
+          ],
+          "clipped": 0
+        },
+        {
+          "id": 116,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+          "box": [
+            245,
+            298.515625,
+            79,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245,
+            298.515625,
+            79,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "-1",
+          "viewTransitionName": "none",
+          "boxShadow": "rgba(46, 26, 71, 0.133) 0px 1px 2px 0px",
+          "entranceReplay": false,
+          "content": "",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 117,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+          "box": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            92,
+            298.515625,
+            149.234375,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Create account",
+          "children": [],
+          "clipped": 0
+        },
+        {
+          "id": 118,
+          "ancestors": [
+            110,
+            109,
+            102,
+            98,
+            10,
+            3,
+            1
+          ],
+          "selector": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+          "box": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "opacity": 1,
+          "clip": [
+            245.234375,
+            298.515625,
+            78.890625,
+            40.796875
+          ],
+          "clipPath": "none",
+          "zIndex": "auto",
+          "viewTransitionName": "none",
+          "boxShadow": "none",
+          "entranceReplay": false,
+          "content": "Log in",
+          "children": [],
+          "clipped": 0
+        }
+      ],
+      "paint": {
+        "5:10": 10,
+        "5:98": 98,
+        "5:102": 102,
+        "5:109": 109,
+        "5:110": 110,
+        "5:117": 117,
+        "5:118": 118,
+        "13:10": 10,
+        "13:98": 98,
+        "13:102": 102,
+        "13:109": 109,
+        "13:110": 110,
+        "13:117": 117,
+        "13:118": 118,
+        "15:10": 10,
+        "15:98": 98,
+        "15:102": 102,
+        "15:109": 109,
+        "15:110": 110,
+        "15:117": 117,
+        "15:118": 118,
+        "20:10": 10,
+        "20:98": 98,
+        "20:102": 102,
+        "20:109": 109,
+        "20:110": 110,
+        "20:117": 117,
+        "20:118": 118
+      },
+      "transitionGroups": [],
+      "transitionPaint": {},
+      "viewTransition": false,
+      "outsideIds": [
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        16,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        6,
+        40,
+        41,
+        42,
+        43,
+        44,
+        8,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        105,
+        101,
+        106,
+        107,
+        108,
+        111,
+        119,
+        112,
+        120,
+        114,
+        115
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "index": 8,
+      "timeMs": 590.0,
+      "phase": "settled",
+      "image": "frame-08.png"
+    }
+  ],
+  "findings": [
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 37.6875
+    },
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 37.6875
+    },
+    {
+      "kind": "start-jump",
+      "element": "#authForm",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 37.6875
+    },
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 18.84375
+    },
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 18.84375
+    },
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(2)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 18.84375
+    },
+    {
+      "kind": "start-jump",
+      "element": "html:nth-child(1) > body:nth-child(2) > div:nth-child(7) > div:nth-child(1) > div:nth-child(4) > form:nth-child(1) > div:nth-child(1) > button:nth-child(3)",
+      "frameIndex": 1,
+      "timeMs": 0.0,
+      "magnitude": 18.84375
+    }
+  ],
+  "limitations": [
+    "Fixed viewport and region; sampled frames are evidence, not a proof of smoothness.",
+    "View Transition pseudo-element boxes are computed-style estimates; inspect the filmstrip for actual paint.",
+    "JavaScript timers are not scrubbed. Long-running and newly chained animations require a separate capture.",
+    "Clip paths, masks, canvas, cross-origin frames and closed shadow roots require visual review."
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T21:43:45+00:00",
+  "title": "Design System: Sohbet",
+  "extensions": {
+    "colorMeta": {
+      "gece-patlicani": {
+        "role": "primary",
+        "displayName": "Gece Patlıcanı (night aubergine)",
+        "canonical": "oklch(27.0% 0.082 301.7)",
+        "tonalRamp": [
+          "#0F061A",
+          "#291D3A",
+          "#46375D",
+          "#665383",
+          "#8672A6",
+          "#A695C3",
+          "#CABCE4",
+          "#F3E8FF"
+        ]
+      },
+      "patlican-kabugu": {
+        "role": "primary",
+        "displayName": "Patlıcan Kabuğu (aubergine skin)",
+        "canonical": "oklch(37.1% 0.111 301.5)",
+        "tonalRamp": [
+          "#10041E",
+          "#2B1A41",
+          "#483367",
+          "#684E8F",
+          "#896DB4",
+          "#A991CF",
+          "#CCB9EE",
+          "#F5E7FF"
+        ]
+      },
+      "patlican-dark-action": {
+        "role": "primary",
+        "displayName": "Patlıcan Dark Action",
+        "canonical": "oklch(46.9% 0.127 303.5)",
+        "tonalRamp": [
+          "#110320",
+          "#2D1744",
+          "#4B306B",
+          "#6C4A94",
+          "#8D69BA",
+          "#AC8ED5",
+          "#CFB7F2",
+          "#F7E5FF"
+        ]
+      },
+      "ince-belli-cay": {
+        "role": "secondary",
+        "displayName": "İnce Belli Çay (tea in a tulip glass)",
+        "canonical": "oklch(74.4% 0.145 71.9)",
+        "tonalRamp": [
+          "#1C0300",
+          "#3E1800",
+          "#633100",
+          "#8B4C00",
+          "#B06C00",
+          "#CC913F",
+          "#EBBA7D",
+          "#FFE8BB"
+        ]
+      },
+      "demli-cay-ink": {
+        "role": "secondary",
+        "displayName": "Demli Çay Ink",
+        "canonical": "oklch(48.7% 0.109 62.4)",
+        "tonalRamp": [
+          "#1A0400",
+          "#3B1A00",
+          "#5F3300",
+          "#864E0E",
+          "#AA6D31",
+          "#C79261",
+          "#E7BA93",
+          "#FFE7CA"
+        ]
+      },
+      "demli-cay-ink-dark": {
+        "role": "secondary",
+        "displayName": "Demli Çay Ink (dark)",
+        "canonical": "oklch(80.0% 0.135 75.1)",
+        "tonalRamp": [
+          "#1A0500",
+          "#3B1B00",
+          "#5F3400",
+          "#865000",
+          "#AA6F00",
+          "#C79447",
+          "#E7BC81",
+          "#FFE9BD"
+        ]
+      },
+      "cay-buhari": {
+        "role": "secondary",
+        "displayName": "Çay Buharı (tea steam)",
+        "canonical": "oklch(96.8% 0.024 79.7)",
+        "tonalRamp": [
+          "#0F0A05",
+          "#292319",
+          "#463F32",
+          "#655C4F",
+          "#857C6E",
+          "#A69D8E",
+          "#CBC3B6",
+          "#F4EEE3"
+        ]
+      },
+      "cay-buhari-dark": {
+        "role": "secondary",
+        "displayName": "Çay Buharı (dark)",
+        "canonical": "oklch(25.6% 0.025 69.0)",
+        "tonalRamp": [
+          "#100A05",
+          "#2A221A",
+          "#483E32",
+          "#675B4F",
+          "#877B6E",
+          "#A99C8E",
+          "#CDC2B6",
+          "#F6EDE3"
+        ]
+      },
+      "antep-fistigi": {
+        "role": "tertiary",
+        "displayName": "Antep Fıstığı (Antep pistachio)",
+        "canonical": "oklch(58.0% 0.132 132.0)",
+        "tonalRamp": [
+          "#021000",
+          "#132C00",
+          "#294A00",
+          "#426B11",
+          "#5F8D33",
+          "#85AD63",
+          "#AFD195",
+          "#DFF8CB"
+        ]
+      },
+      "antep-fistigi-dark": {
+        "role": "tertiary",
+        "displayName": "Antep Fıstığı (dark)",
+        "canonical": "oklch(78.7% 0.136 130.2)",
+        "tonalRamp": [
+          "#031000",
+          "#152B00",
+          "#2B4A00",
+          "#446B03",
+          "#628C2C",
+          "#87AD5F",
+          "#B0D092",
+          "#E0F8C9"
+        ]
+      },
+      "fistik-kabugu": {
+        "role": "tertiary",
+        "displayName": "Fıstık Kabuğu (pistachio shell)",
+        "canonical": "oklch(96.1% 0.021 127.4)",
+        "tonalRamp": [
+          "#090C06",
+          "#22261D",
+          "#3D4236",
+          "#5A6053",
+          "#7A8072",
+          "#9BA193",
+          "#C1C7BA",
+          "#ECF0E6"
+        ]
+      },
+      "fistik-kabugu-dark": {
+        "role": "tertiary",
+        "displayName": "Fıstık Kabuğu (dark)",
+        "canonical": "oklch(25.7% 0.034 135.0)",
+        "tonalRamp": [
+          "#080D05",
+          "#1F271A",
+          "#394433",
+          "#55624F",
+          "#75826E",
+          "#96A38F",
+          "#BDC8B7",
+          "#E9F2E4"
+        ]
+      },
+      "sabah-sofrasi": {
+        "role": "neutral",
+        "displayName": "Sabah Sofrası (morning table)",
+        "canonical": "oklch(98.3% 0.003 308.4)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242425",
+          "#403F41",
+          "#5E5D5F",
+          "#7E7D7E",
+          "#9F9EA0",
+          "#C4C3C5",
+          "#EFEEF0"
+        ]
+      },
+      "gece-sofrasi": {
+        "role": "neutral",
+        "displayName": "Gece Sofrası (night table)",
+        "canonical": "oklch(18.8% 0.023 300.9)",
+        "tonalRamp": [
+          "#0C0A11",
+          "#25222C",
+          "#423D4A",
+          "#605B69",
+          "#7F7A89",
+          "#A09BAB",
+          "#C6C1CF",
+          "#F0ECF7"
+        ]
+      },
+      "fincan-tabagi": {
+        "role": "neutral",
+        "displayName": "Fincan Tabağı (saucer)",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "fincan-tabagi-dark": {
+        "role": "neutral",
+        "displayName": "Fincan Tabağı (dark)",
+        "canonical": "oklch(22.8% 0.032 301.2)",
+        "tonalRamp": [
+          "#0C0912",
+          "#26212E",
+          "#423C4D",
+          "#605A6D",
+          "#80798D",
+          "#A19AAF",
+          "#C7C1D2",
+          "#F0ECFA"
+        ]
+      },
+      "murekkep": {
+        "role": "neutral",
+        "displayName": "Mürekkep (ink)",
+        "canonical": "oklch(21.8% 0.030 299.2)",
+        "tonalRamp": [
+          "#0C0912",
+          "#25222E",
+          "#423D4C",
+          "#605A6C",
+          "#7F7A8D",
+          "#A19BAE",
+          "#C6C1D2",
+          "#F0ECFA"
+        ]
+      },
+      "murekkep-dark": {
+        "role": "neutral",
+        "displayName": "Mürekkep (dark)",
+        "canonical": "oklch(94.1% 0.016 306.4)",
+        "tonalRamp": [
+          "#0D0910",
+          "#26222A",
+          "#423E46",
+          "#605B65",
+          "#7F7B85",
+          "#A19CA6",
+          "#C6C2CC",
+          "#F1ECF7"
+        ]
+      },
+      "kul": {
+        "role": "neutral",
+        "displayName": "Kül (ash)",
+        "canonical": "oklch(51.7% 0.032 301.2)",
+        "tonalRamp": [
+          "#0D0912",
+          "#26212E",
+          "#423C4D",
+          "#615A6D",
+          "#80798E",
+          "#A19AAF",
+          "#C7C1D2",
+          "#F0ECFA"
+        ]
+      },
+      "kul-dark": {
+        "role": "neutral",
+        "displayName": "Kül (dark)",
+        "canonical": "oklch(71.6% 0.031 302.9)",
+        "tonalRamp": [
+          "#0D0912",
+          "#26212E",
+          "#433C4C",
+          "#615A6D",
+          "#81798D",
+          "#A29AAE",
+          "#C7C1D2",
+          "#F1ECFA"
+        ]
+      },
+      "ince-cizgi": {
+        "role": "neutral",
+        "displayName": "İnce Çizgi (hairline)",
+        "canonical": "oklch(91.7% 0.016 306.4)",
+        "tonalRamp": [
+          "#0D0910",
+          "#26222A",
+          "#423E46",
+          "#605B65",
+          "#7F7B85",
+          "#A19CA6",
+          "#C6C2CC",
+          "#F1ECF7"
+        ]
+      },
+      "ince-cizgi-dark": {
+        "role": "neutral",
+        "displayName": "İnce Çizgi (dark)",
+        "canonical": "oklch(29.1% 0.037 302.5)",
+        "tonalRamp": [
+          "#0D0913",
+          "#26212F",
+          "#433C4F",
+          "#61596F",
+          "#817890",
+          "#A29AB1",
+          "#C7C0D4",
+          "#F1EBFB"
+        ]
+      },
+      "lavanta-sut": {
+        "role": "neutral",
+        "displayName": "Lavanta Süt (lavender milk)",
+        "canonical": "oklch(95.7% 0.017 308.3)",
+        "tonalRamp": [
+          "#0D0911",
+          "#26222B",
+          "#423D47",
+          "#605B65",
+          "#807B85",
+          "#A19CA7",
+          "#C7C1CD",
+          "#F2ECF8"
+        ]
+      },
+      "lavanta-sis": {
+        "role": "neutral",
+        "displayName": "Lavanta Sis (lavender mist)",
+        "canonical": "oklch(86.0% 0.040 304.9)",
+        "tonalRamp": [
+          "#0D0913",
+          "#272030",
+          "#443B4F",
+          "#635870",
+          "#837891",
+          "#A499B1",
+          "#C8C0D4",
+          "#F2EBFC"
+        ]
+      },
+      "lavanta-gri": {
+        "role": "neutral",
+        "displayName": "Lavanta Gri (lavender grey)",
+        "canonical": "oklch(78.2% 0.056 303.1)",
+        "tonalRamp": [
+          "#0E0816",
+          "#281F33",
+          "#453A54",
+          "#645678",
+          "#847699",
+          "#A497B8",
+          "#C9BEDA",
+          "#F2EAFF"
+        ]
+      },
+      "segment-yatagi": {
+        "role": "neutral",
+        "displayName": "Segment Yatağı (tab track)",
+        "canonical": "oklch(94.2% 0.011 308.3)",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#262328",
+          "#413E44",
+          "#5F5C63",
+          "#7F7B83",
+          "#A09DA4",
+          "#C6C2CA",
+          "#F1EDF5"
+        ]
+      },
+      "segment-yatagi-dark": {
+        "role": "neutral",
+        "displayName": "Segment Yatağı (dark)",
+        "canonical": "oklch(24.3% 0.035 301.7)",
+        "tonalRamp": [
+          "#0D0913",
+          "#26212F",
+          "#433C4E",
+          "#61596E",
+          "#81798F",
+          "#A29AB0",
+          "#C7C0D3",
+          "#F1EBFB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The header phrase in the aubergine band only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen titles: placement test, lessons, chat greeting."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Grammar level headings and the wordmark."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Sidebar panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; tutor messages step to 17px."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Buttons, tabs, list keywords, Turkish words in lists."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, suffix meanings, table headers, notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "seated-tab",
+        "value": "0 1px 2px #2E1A4722",
+        "purpose": "Only on the selected segment of the tab control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-join",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Header suffix entry: 0.7s slide from 28px, staggered 0.12s."
+      },
+      {
+        "name": "progress",
+        "value": "width .3s",
+        "purpose": "Progress bar fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none; transition:none",
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "motif-pop",
+        "value": ".45s cubic-bezier(.2,.9,.3,1.25)",
+        "purpose": "Topic motif entry: from scale .82, rotate -4deg, opacity 0."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "band-stack",
+        "value": "820px"
+      },
+      {
+        "name": "talk-stack",
+        "value": "860px"
+      },
+      {
+        "name": "topbar-row",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per region: Start conversation, Send, Review now.",
+      "html": "<button class=\"ds-btn-primary\">Start conversation</button>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-btn-primary{font:600 16px/1 Onest,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,filter .12s;border:0;background:var(--btnbg);color:#fff}.ds-btn-primary:hover{filter:brightness(1.15)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}.ds-btn-primary:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a primary: Learn key words, Add word.",
+      "html": "<button class=\"ds-btn-ghost\">Learn key words</button>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-btn-ghost{font:600 16px/1 Onest,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,filter .12s;background:transparent;color:var(--ink);border:1.5px solid var(--line)}.ds-btn-ghost:hover{border-color:var(--plum2)}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}"
+    },
+    {
+      "name": "Tea Button",
+      "kind": "button",
+      "refersTo": "button-tea",
+      "description": "Warm, encouraging action; also the active microphone state.",
+      "html": "<button class=\"ds-btn-tea\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v5\"/></svg>Speak</button>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-btn-tea{font:600 16px/1 Onest,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,filter .12s;border:0;background:var(--tea);color:#2E1A47}.ds-btn-tea:hover{filter:brightness(1.06)}.ds-btn-tea:active{transform:scale(.97)}.ds-btn-tea:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Section navigation under the band: Talk, Grammar, Words, with a tea count badge.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Talk</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Grammar</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Words <span class=\"ds-n\">4</span></button></div>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#EEEAF2}.ds-tab{font:600 16px/1 Onest,system-ui,sans-serif;min-height:42px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--soft);display:flex;align-items:center;gap:8px;cursor:pointer}.ds-tab:hover{color:var(--ink)}.ds-tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #2E1A4722}.ds-tab:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}.ds-n{min-width:22px;padding:0 7px;border-radius:99px;background:var(--tea);color:#2E1A47;font-size:12px;line-height:20px;font-weight:700}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px field with a 13px label above; 16px text so mobile never zooms.",
+      "html": "<label class=\"ds-field\"><span>Topic</span><input class=\"ds-input\" type=\"text\" placeholder=\"Or type your own topic\"></label>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-field{display:grid;gap:3px;font:500 13px/1.2 Onest,system-ui,sans-serif;color:var(--soft)}.ds-input{font:400 16px Onest,system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.ds-input:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}"
+    },
+    {
+      "name": "Message Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small per-message tool: listen, translate, save.",
+      "html": "<button class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5 6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/></svg>Listen</button>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-chip{font:400 14px Onest,system-ui,sans-serif;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer}.ds-chip:hover{border-color:var(--plum2)}.ds-chip:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}"
+    },
+    {
+      "name": "Chat Exchange",
+      "kind": "custom",
+      "refersTo": "bubble-tutor",
+      "description": "Tutor and learner bubbles with a warm correction note under the learner's line.",
+      "html": "<div class=\"ds-chat\"><div class=\"ds-msg ds-ai\"><div class=\"ds-bub\">Merhaba! Bugün nasılsın?</div></div><div class=\"ds-msg ds-me\"><div class=\"ds-bub\">İyiyim, teşekkür. Sen?</div><div class=\"ds-fix\"><b>teşekkürler</b> — add -ler: “thanks” is teşekkürler or teşekkür ederim.</div></div></div>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-chat{display:flex;flex-direction:column;gap:16px;font:400 16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);max-width:520px}.ds-msg{max-width:88%;display:grid;gap:6px}.ds-me{align-self:flex-end;justify-items:end}.ds-bub{padding:11px 16px;border-radius:20px}.ds-me .ds-bub{background:var(--plum);color:#fff;border-bottom-right-radius:6px}.ds-ai .ds-bub{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;font-size:17px}.ds-fix{background:var(--teaWash);border-radius:12px;padding:10px 14px;font-size:14px}.ds-fix b{color:var(--teaInk);font-weight:600}"
+    },
+    {
+      "name": "Answer Options",
+      "kind": "custom",
+      "refersTo": "answer-correct",
+      "description": "Quiz options: pistachio for correct, warm tea (never red) for wrong.",
+      "html": "<div class=\"ds-opts\"><button class=\"ds-opt ds-ok\">Evdeyim</button><button class=\"ds-opt ds-no\">Evdesin</button><button class=\"ds-opt\">Evdeler</button></div>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-opts{display:grid;gap:8px;max-width:420px}.ds-opt{font:400 17px Onest,system-ui,sans-serif;min-height:50px;text-align:start;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.ds-opt:hover{border-color:var(--plum2)}.ds-ok{border-color:var(--pis);background:var(--pisWash)}.ds-no{border-color:var(--tea);background:var(--teaWash)}.ds-opt:focus-visible{outline:3px solid var(--tea,#E49B2D);outline-offset:2px}"
+    },
+    {
+      "name": "Flashcard",
+      "kind": "card",
+      "refersTo": "flashcard",
+      "description": "The one aubergine card in the work surface: Turkish word in Unbounded, meaning in tea.",
+      "html": "<div class=\"ds-face\"><div class=\"ds-w\">çay ocağı</div><div class=\"ds-m\">tea stove; tea kitchen</div></div>",
+      "css": ":host{--plum:#2E1A47;--plum2:#4B2E70;--tea:#E49B2D;--teaInk:#8A4F06;--teaWash:#FDF3E3;--pis:#5C8A2E;--pisWash:#EEF5E6;--bg:#FAF9FB;--card:#FFFFFF;--ink:#1C1726;--soft:#6B6478;--line:#E6E1EC;--btnbg:#2E1A47} .ds-face{background:var(--plum);color:#F4EEFA;border-radius:26px;min-height:240px;max-width:520px;display:grid;place-content:center;gap:12px;padding:28px;text-align:center}.ds-w{font:700 clamp(30px,6vw,46px)/1.1 Unbounded,sans-serif}.ds-m{font:400 20px Onest,system-ui,sans-serif;color:var(--tea)}"
+    },
+    {
+      "name": "Topic Scene Marker",
+      "kind": "custom",
+      "refersTo": "topic-motif",
+      "description": "Opens each conversation: the topic's motif, its Turkish name and an English gloss.",
+      "html": "<div class=\"ds-scene\"><span class=\"ds-tile\"><svg class=\"ds-mt\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect class=\"a\" x=\"27\" y=\"16\" width=\"10\" height=\"5\" rx=\"1\"/><path class=\"a\" d=\"M9 43v-8c0-2 1-3 3-3l6-9h27l7 9c2 0 4 1 4 3v8z\"/><path class=\"k\" d=\"M21 26h9v6H18zM34 26h9l4 6H34z\"/><circle class=\"k\" cx=\"20\" cy=\"44\" r=\"5\"/><circle class=\"k\" cx=\"44\" cy=\"44\" r=\"5\"/></svg></span><div><b>Sarı taksi</b><span>yellow taxi · Taking a taxi</span></div></div>",
+      "css": ":host{--tea:#E49B2D;--teaWash:#FDF3E3;--card:#fff;--line:#E6E1EC;--ink:#1C1726;--soft:#6B6478;--plum2:#4B2E70} .ds-scene{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-family:Onest,system-ui,sans-serif} .ds-tile{width:48px;height:48px;border-radius:999px;background:var(--teaWash);display:grid;place-items:center;color:var(--plum2)} .ds-mt{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round} .ds-mt .a{fill:var(--tea)} .ds-mt .k{fill:var(--card)} .ds-scene div{display:grid;font-size:13px;color:var(--soft);line-height:1.35} .ds-scene b{font-size:15px;font-weight:600;color:var(--ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Çay Ocağında Ders",
+    "overview": "Sohbet feels like a private lesson over a glass of tea: warm, unhurried, and serious about the work without being stiff. Its colours come from the Turkish table. Deep aubergine is the cover of the room, tea amber is where the teacher's attention lands, and pistachio is the small nod that says *doğru* (correct). Everything else is a clean, slightly violet-tinted white page (or its night version), so the learner's own sentences stay in the foreground.\n\nThe interface has two registers. The **aubergine band** at the top is the expressive one: big rounded display type, lavender text, tea-coloured highlights. Below it the **work surface** is quiet and flat. Panels are separated by hairlines and tone, not shadows, and colour appears only where it means something: a correction, a right answer, the selected tab, the main action. Density is comfortable. Every control is at least 44px tall, because learners use Sohbet on phones and often while speaking aloud.\n\nThe voice is friendly, confident and playful, never childish. Controls should feel tactile and alive when touched (the confirmed direction for interaction feel), while the overall surface stays calm. Every conversation has a **topic motif**: one line-drawn object from Turkish daily life that sets the scene, such as a Galata Tower for travel, baklava for sweets or a yellow taxi for a taxi ride. The tulip-shaped tea glass is the default. Motifs are drawn objects with a name the learner can read, not ornament scattered across the page.",
+    "keyCharacteristics": [
+      "Aubergine header band over a flat, hairline-structured work surface",
+      "Tea amber marks attention (highlights, corrections, progress); pistachio marks success",
+      "Mistakes are tea-warm, never alarm-red",
+      "Unbounded for display and headings, Onest for everything you read",
+      "Pill-shaped actions, generously rounded surfaces, 44px minimum touch targets",
+      "One topic motif per conversation (default: the tea glass), drawn in a single line style",
+      "Full light and dark themes from one token set via `light-dark()`"
+    ],
+    "rules": [
+      {
+        "name": "The One Glass Rule",
+        "body": "Tea amber is the teacher's pointing finger. Use it for one kind of attention per region (a correction, the active state, a progress fill), never as a background for content blocks or as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Mistake Rule",
+        "body": "Wrong answers and corrections use tea (Çay Buharı wash, Demli Çay text), not red. Sohbet is a teacher, not a test. There is no red in the system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tea-Ink Rule",
+        "body": "Raw İnce Belli Çay is never used as text on a light surface; it fails contrast. Use Demli Çay Ink for tea-coloured text, and Gece Patlıcanı for text placed on tea.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Unbounded only speaks in headings, numbers and the wordmark. Never set body text, buttons, inputs or Turkish example sentences in Unbounded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Turkish-Is-Bigger Rule",
+        "body": "Turkish the learner reads or answers (tutor bubbles, quiz questions, flashcard words) is set a step larger than the English around it.",
+        "section": "typography"
+      },
+      {
+        "name": "The 16px Floor Rule",
+        "body": "Inputs, selects and textareas are 16px so mobile browsers never zoom on focus.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tea Tray Rule",
+        "body": "Things sit on the table; they do not hover over it. Use a hairline or a tone step to separate surfaces. A shadow is allowed only to mark a selected state, and only at the seated-tab strength.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Bigger-Softer Rule",
+        "body": "The larger the surface, the larger its radius. Never give a small control a bigger radius than the container it sits in, except pills.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep the aubergine band (Gece Patlıcanı) as the one large saturated area per screen; the work surface stays Sofrası and Fincan Tabağı.",
+      "**Do** use tea for attention and pistachio for success, and route every mistake through Çay Buharı and Demli Çay Ink.",
+      "**Do** define every new colour as a `light-dark()` pair and check it in both themes.",
+      "**Do** keep every control at least 44px tall and every text input at 16px.",
+      "**Do** separate surfaces with 1px İnce Çizgi hairlines and tone steps.",
+      "**Do** give Turkish text the larger size wherever it sits next to English.",
+      "**Do** give every focusable element the 3px tea focus ring with a 2px offset.",
+      "**Do** draw new motifs as everyday Turkish objects, places and foods in the motif line style, and always pair them with their Turkish name."
+    ],
+    "donts": [
+      "**Don't** use more than one topic motif in a conversation, or scatter motifs as background pattern or decoration.",
+      "**Don't** use flags, national or religious emblems as motifs.",
+      "**Don't** use red for errors or wrong answers.",
+      "**Don't** set raw İnce Belli Çay (#E49B2D) as text on light surfaces.",
+      "**Don't** add drop shadows to cards, bubbles or panels; only the selected tab is seated with a shadow.",
+      "**Don't** set body copy, buttons or inputs in Unbounded.",
+      "**Don't** reuse the header's suffix-block assembly as a motif on other surfaces."
+    ]
+  }
+}

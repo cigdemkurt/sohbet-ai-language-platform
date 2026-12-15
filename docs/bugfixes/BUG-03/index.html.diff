@@ -1,0 +1,182 @@
+--- docs/bugfixes/BUG-03/orig/index.html	2026-12-15 18:49:55.576115473 +0300
++++ index.html	2026-12-15 19:55:36.281437014 +0300
+@@ -1488,7 +1488,7 @@
+ const SVG={spk:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',back:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+ function ib(name,label,cls,fn){const b=btn("",cls,fn);b.insertAdjacentHTML("afterbegin",'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+SVG[name]+'</svg>');if(label)b.append(label);else{b.classList.add("icon");b.setAttribute("aria-label","Listen")}return b}
+ /* ---------- capabilities ---------- */
+-let sample=null,tts=null,dict=null,askKind="other";
++let sample=null,tts=null,dict=null;
+ function bindDict(d){
+   if(!d)return;dict=d;$("mic").hidden=false;
+   d.onPartial(({text})=>{$("input").placeholder=text||"…"});
+@@ -1502,13 +1502,15 @@
+   claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+   claude.use("dictation").then(bindDict).catch(()=>{});
+ }else{
+-  /* standalone: AI through the local server, voice through the browser */
++  /* standalone: AI through the local server, voice through the browser.
++     The page sends only what it wants (task, level, language, topic, history…); the server writes the prompt
++     and decides what counts toward the free trial. The prompt text p is not sent. */
+   /* never wait forever: the server tries two models for up to 20 s each, so give up after 45 s */
+   const giveUpAfter=ms=>{if(window.AbortSignal&&AbortSignal.timeout)return AbortSignal.timeout(ms);
+     const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+-  const local=async p=>{
++  const local=async(p,o)=>{
+     let r,j;
+-    try{r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p,kind:askKind}),signal:giveUpAfter(45000)})}
++    try{r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o&&o.req),signal:giveUpAfter(45000)})}
+     catch(e){throw {code:e&&(e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"unavailable"}}
+     if(r.status===401||r.status===402){if(window.sohbetGate)window.sohbetGate.refresh();throw {code:r.status===401?"login":"subscribe"}}
+     if(r.status===429){const j=await r.json().catch(()=>({}));
+@@ -1519,7 +1521,7 @@
+     if(typeof j.trialMessagesLeft==="number"&&window.sohbetGate)window.sohbetGate.left(j.trialMessagesLeft);
+     return {text:String(j.text||""),truncated:false};
+   };
+-  local.json=async p=>parse(await local(p));
++  local.json=async(p,o)=>parse(await local(p,o));local.server=true;
+   sample=location.protocol==="file:"?null:local;
+   /* voice: Gemini speech from the server (real Turkish pronunciation);
+      the browser's voice is only a fallback, and only when it has a Turkish voice */
+@@ -1532,6 +1534,7 @@
+   const voiceCache=new Map();let playing=null;
+   if(location.protocol!=="file:")tts={speak:async(text,o)=>{
+     if(playing){playing.pause();playing=null}
++    if(String(text).length>400)return browserSpeak(text,o); /* the server reads at most 400 characters */
+     const voice=$("voice").value,key=voice+"|"+text;
+     let url=voiceCache.get(key);
+     if(!url){
+@@ -1566,15 +1569,48 @@
+   if(r&&typeof r==="object"&&!("text" in r&&"truncated" in r))return r;
+   const s=String(r&&r.text!=null?r.text:r),m=s.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:s);
+ }
+-async function ask(p,kind){
++/* PROMPTS:start — every AI prompt. server.js has an identical copy and writes the real prompts there;
++   the page uses these only inside claude.ai. Change both together (docs/bugfixes/BUG-03/test-bug03.js checks they match). */
++const PROMPTS={
++chat:q=>{
++  const t=q.history.map(h=>(h.role==="me"?"LEARNER: ":"TUTOR: ")+h.text).join("\n");
++  return `You are a warm, patient Turkish conversation tutor inside a language-learning app.
++Learner level: ${q.level} (CEFR). Learner's own language: ${q.lang}. Topic / scenario: ${q.topic}.
++${q.focus?`GRAMMAR FOCUS: "${q.focus}". Create situations where the learner naturally needs this structure, model it in your own turns, and check it carefully in corrections.`:""}
++Rules:
++- Play your role and keep the conversation moving with ONE short turn (1-3 sentences) in natural, correct Turkish suited to ${q.level}. End with a question or prompt so the learner answers.
++- For A1/A2 use very simple words and short sentences.
++- If the learner's last message has Turkish mistakes (grammar, suffixes, vowel harmony, word choice, spelling incl. ç ş ğ ı ö ü), give the corrected sentence and a one- or two-sentence explanation in ${q.lang}. If no mistakes, leave correction empty.
++- If the learner writes in another language, answer in Turkish and give them the Turkish way to say it as the correction.
++- Stay friendly; steer away from inappropriate topics.
++- Pick up to 3 useful words from YOUR reply, in dictionary form, with meanings in ${q.lang}.
++Reply ONLY with JSON: {"reply":"Turkish","translation":"reply in ${q.lang}","correction":"","explanation":"","words":[{"tr":"","meaning":""}]}
++${t?"Conversation so far:\n"+t:"The conversation has not started. Greet the learner and open the scenario."}`;
++},
++keywords:q=>`List the 10 most useful Turkish words or short phrases for a ${q.level} learner to handle this situation: "${q.topic}". Use correct dictionary forms. Give meanings in ${q.lang} and one very short example sentence in Turkish suited to ${q.level}.
++Reply ONLY with JSON: {"words":[{"tr":"","meaning":"","example":""}]}`,
++lesson:q=>`You are an expert teacher of Turkish as a foreign language. Write a short, clear lesson on "${q.title}" for a ${q.level} learner whose language is ${q.lang}.
++- explanation: 2-4 short paragraphs in ${q.lang}, plain and friendly, explaining what the structure means, when to use it and how it is formed (mention vowel harmony / consonant changes where relevant).
++- table: 4-8 rows showing forms, each with a correct Turkish example and its meaning in ${q.lang}.
++- exercises: 6 multiple-choice questions in Turkish (a sentence with ___ for the gap, or a question). Exactly ONE option must be correct in standard Turkish; make sure no distractor is also acceptable. Give a one-sentence reason in ${q.lang}.
++- tip: one memory tip in ${q.lang}.
++Write suffixes in normal lowercase Turkish letters and list their real variants (e.g. "-dı / -di / -du / -dü"). NEVER use linguistic capital-letter notation such as -DI, -lAr or -(y)Im. Double-check every Turkish sentence for correctness.
++Reply ONLY with JSON: {"explanation":["para"],"table":[{"form":"","example":"","meaning":""}],"exercises":[{"q":"","options":["","","",""],"answer":0,"why":""}],"tip":""}`,
++assess:q=>`You are an experienced examiner of Turkish as a foreign language. Estimate the CEFR level (A1, A2, B1, B2 or C1) of this short learner text, judging grammar range, accuracy, vocabulary and sentence complexity. Be fair but not generous. Feedback in ${q.lang}: two short sentences, one strength and one thing to work on.
++Learner text: """${q.text}"""
++Reply ONLY with JSON: {"level":"A2","feedback":""}`
++};
++/* PROMPTS:end */
++/* q = {task:"chat"|"keywords"|"lesson"|"assess", …}; inside claude.ai the prompt is built here, otherwise by the server */
++async function ask(q){
+   if(!sample)throw {code:"unavailable"};
+-  askKind=kind||"other";
+-  try{return parse(await sample.json(p,{cache:false}))}
+-  catch(e){if(e&&e.code)throw e;return parse(await sample(p,{cache:false}))}
++  const p=PROMPTS[q.task](q),o=sample.server?{cache:false,req:q}:{cache:false}; /* claude.ai gets only its usual options */
++  try{return parse(await sample.json(p,o))}
++  catch(e){if(e&&e.code)throw e;return parse(await sample(p,o))}
+ }
+ function errText(e){return e&&e.code==="timeout"?"Your tutor took too long to answer. Please try again.":e&&e.code==="busy"?"Your tutor is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="busy_voice"?"Listening is taking a short break because a lot of people are practising right now. Please try again in a few minutes.":e&&e.code==="login"?"Please log in to keep practising.":e&&e.code==="subscribe"?"Your free trial has ended. Choose a plan to keep practising.":e&&e.code==="trial_limit"?"You\u2019ve used all "+((window.sohbetGate&&window.sohbetGate.daily())||30)+" of today\u2019s free trial messages. They refill tomorrow \u2014 or choose a plan to keep talking now.":e&&e.code==="daily_limit"?"You\u2019ve reached today\u2019s practice limit. Come back tomorrow!":e&&e.code==="rate_limited"?"Too many requests at once. Wait a moment and try again.":e&&e.code==="not_granted"?"The tutor needs your permission to answer. Allow it and try again.":e&&e.code==="no_key"?"The server has no API key. Add GEMINI_API_KEY to the .env file and restart it.":e&&e.code==="unavailable"?"The AI tutor isn't connected. Start the server with: node server.js, then open http://localhost:4317.":"Something went wrong. Please try again."}
+ function speak(t){if(tts)tts.speak(t,{language:"tr",rate:LV.indexOf(lvl())<2?0.85:1}).catch(()=>{})}
+-const lvl=()=>$("level").value,lang=()=>$("lang").value;
++const lvl=()=>$("level").value,lang=()=>$("lang").value||"English";
+ 
+ /* ---------- settings + tabs ---------- */
+ const S=ls("sohbet-settings")||{};
+@@ -1604,7 +1640,7 @@
+  "Opinions (B1+)":["City life vs village life","Technology in our lives","Protecting the environment","Learning languages","Social media: good or bad?","Your dream job"]
+ };
+ $("scene").innerHTML='<option value="Free chat about anything">Free chat about anything</option>'+Object.entries(TOPICS).map(([g,l])=>`<optgroup label="${g}">${l.map(t=>`<option>${t}</option>`).join("")}</optgroup>`).join("");
+-const topic=()=>$("custom").value.trim().slice(0,120)||$("scene").value;
++const topic=()=>$("custom").value.replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,120)||$("scene").value;
+ 
+ /* ---------- topic motifs ---------- */
+ const WAVES='<path d="M5 57c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0 6-2 9 0 6 2 9 0"/>';
+@@ -1701,27 +1737,18 @@
+   b.textContent=t;b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),6000);
+ }
+ function lock(){const off=busy||!history.length;$("input").disabled=off;$("send").disabled=off;$("start").disabled=busy;$("kw").disabled=busy;if(!off)$("input").focus()}
+-function talkPrompt(){
+-  const t=history.map(h=>(h.role==="me"?"LEARNER: ":"TUTOR: ")+h.text).join("\n");
+-  return `You are a warm, patient Turkish conversation tutor inside a language-learning app.
+-Learner level: ${lvl()} (CEFR). Learner's own language: ${lang()}. Topic / scenario: ${topic()}.
+-${focus?`GRAMMAR FOCUS: "${focus}". Create situations where the learner naturally needs this structure, model it in your own turns, and check it carefully in corrections.`:""}
+-Rules:
+-- Play your role and keep the conversation moving with ONE short turn (1-3 sentences) in natural, correct Turkish suited to ${lvl()}. End with a question or prompt so the learner answers.
+-- For A1/A2 use very simple words and short sentences.
+-- If the learner's last message has Turkish mistakes (grammar, suffixes, vowel harmony, word choice, spelling incl. ç ş ğ ı ö ü), give the corrected sentence and a one- or two-sentence explanation in ${lang()}. If no mistakes, leave correction empty.
+-- If the learner writes in another language, answer in Turkish and give them the Turkish way to say it as the correction.
+-- Stay friendly; steer away from inappropriate topics.
+-- Pick up to 3 useful words from YOUR reply, in dictionary form, with meanings in ${lang()}.
+-Reply ONLY with JSON: {"reply":"Turkish","translation":"reply in ${lang()}","correction":"","explanation":"","words":[{"tr":"","meaning":""}]}
+-${t?"Conversation so far:\n"+t:"The conversation has not started. Greet the learner and open the scenario."}`;
+-}
++/* text the server accepts: no control characters except line breaks and tabs */
++const clean=t=>String(t==null?"":t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g," ");
++/* the newest turns that fit the server's limits (40 turns, 12,000 characters); older ones are left out of the prompt */
++function recent(h){const out=[];let n=0;
++  for(let i=h.length-1;i>=0&&out.length<40;i--){const x={role:h[i].role,text:clean(h[i].text).slice(0,h[i].role==="me"?800:2000)};
++    if(!x.text.trim())continue;if(n+x.text.length>12000)break;n+=x.text.length;out.unshift(x)}
++  return out}
+ async function turn(){
+   busy=true;lock();
+   const wait=el("p","typing","Öğretmen yazıyor…");log().append(wait);enter(wait,"rise",120);scroll();
+   try{
+-    const mine=history.length&&history[history.length-1].role==="me"; /* a message the learner sent */
+-    const r=await ask(talkPrompt(),mine?"chat":"other");wait.remove();
++    const r=await ask({task:"chat",level:lvl(),lang:lang(),topic:topic(),focus:focus||null,history:recent(history)});wait.remove();
+     if(r.correction&&history.length)showFix(String(r.correction),String(r.explanation||""));
+     const reply=String(r.reply||"");history.push({role:"ai",text:reply});showAI(reply,String(r.translation||""));
+     (Array.isArray(r.words)?r.words:[]).forEach(w=>{if(w&&w.tr){chatWords.set(String(w.tr),String(w.meaning||""));saveWord(String(w.tr),String(w.meaning||""))}});
+@@ -1764,8 +1791,7 @@
+   busy=true;lock();$("form").hidden=false;history=[];log().textContent="";drawMotif();log().append(sceneEl());
+   const wait=el("p","typing","Preparing key words…");log().append(wait);
+   try{
+-    const r=await ask(`List the 10 most useful Turkish words or short phrases for a ${lvl()} learner to handle this situation: "${topic()}". Use correct dictionary forms. Give meanings in ${lang()} and one very short example sentence in Turkish suited to ${lvl()}.
+-Reply ONLY with JSON: {"words":[{"tr":"","meaning":"","example":""}]}`);
++    const r=await ask({task:"keywords",level:lvl(),lang:lang(),topic:topic()});
+     wait.remove();
+     const ws=(Array.isArray(r.words)?r.words:[]).filter(w=>w&&w.tr).slice(0,12);
+     const c=el("div","card");c.append(el("h3",null,"Key words: "+topic()));
+@@ -1804,13 +1830,7 @@
+   $("gList").hidden=true;const box=$("gLesson");box.hidden=false;box.textContent="";
+   enter(box,"right");box.append(ib("back","All grammar topics","chip",()=>{drawGrammar();enter($("gList"),"left")}),el("h2",null,t),el("p","typing","Preparing your lesson…"));
+   try{
+-    const r=await ask(`You are an expert teacher of Turkish as a foreign language. Write a short, clear lesson on "${t}" for a ${L} learner whose language is ${lang()}.
+-- explanation: 2-4 short paragraphs in ${lang()}, plain and friendly, explaining what the structure means, when to use it and how it is formed (mention vowel harmony / consonant changes where relevant).
+-- table: 4-8 rows showing forms, each with a correct Turkish example and its meaning in ${lang()}.
+-- exercises: 6 multiple-choice questions in Turkish (a sentence with ___ for the gap, or a question). Exactly ONE option must be correct in standard Turkish; make sure no distractor is also acceptable. Give a one-sentence reason in ${lang()}.
+-- tip: one memory tip in ${lang()}.
+-Write suffixes in normal lowercase Turkish letters and list their real variants (e.g. "-dı / -di / -du / -dü"). NEVER use linguistic capital-letter notation such as -DI, -lAr or -(y)Im. Double-check every Turkish sentence for correctness.
+-Reply ONLY with JSON: {"explanation":["para"],"table":[{"form":"","example":"","meaning":""}],"exercises":[{"q":"","options":["","","",""],"answer":0,"why":""}],"tip":""}`);
++    const r=await ask({task:"lesson",level:L,lang:lang(),title:t});
+     box.lastChild.remove();const from=box.children.length;
+     (Array.isArray(r.explanation)?r.explanation:[r.explanation]).filter(Boolean).forEach(p=>box.append(el("p",null,String(p))));
+     const rows=Array.isArray(r.table)?r.table:[];
+@@ -1918,9 +1938,7 @@
+     if(!sample){showResult(gi,null);return}
+     go.disabled=skip.disabled=true;go.textContent="Checking…";
+     try{
+-      const r=await ask(`You are an experienced examiner of Turkish as a foreign language. Estimate the CEFR level (A1, A2, B1, B2 or C1) of this short learner text, judging grammar range, accuracy, vocabulary and sentence complexity. Be fair but not generous. Feedback in ${lang()}: two short sentences, one strength and one thing to work on.
+-Learner text: """${txt}"""
+-Reply ONLY with JSON: {"level":"A2","feedback":""}`);
++      const r=await ask({task:"assess",lang:lang(),text:clean(txt)});
+       const ai=LV.indexOf(String(r.level||"").toUpperCase().slice(0,2));
+       showResult(ai<0?gi:Math.floor((gi+ai)/2),String(r.feedback||""));
+     }catch(e){showResult(gi,null)}

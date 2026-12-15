@@ -1,0 +1,256 @@
+--- docs/bugfixes/BUG-03/orig/server.js	2026-12-15 19:05:41.594200027 +0300
++++ server.js	2026-12-15 19:57:37.436242624 +0300
+@@ -2,6 +2,8 @@
+ // - Serves index.html
+ // - Accounts (email + password), 7-day free trial, Paddle subscriptions
+ // - Forwards AI requests to the Google Gemini API, only for users with an active trial or subscription
++// - Writes every AI prompt itself: the page only names a task (chat, keywords, lesson, assess) and its settings,
++//   and the server alone decides what counts toward the free trial and the daily limit
+ // The API keys stay here on the server; they are never sent to the browser.
+ // Run: node server.js   (Node 18 or newer, no packages needed)
+ 
+@@ -32,8 +34,7 @@
+ const THINKING = env("THINKING_LEVEL", "low"); // low = faster answers; set to "" for models without thinking levels
+ const TTS_MODEL = env("TTS_MODEL", "gemini-3.8-flash-tts");
+ const VOICES = { female: env("TTS_VOICE_FEMALE", "Kore"), male: env("TTS_VOICE_MALE", "Charon") };
+-const MAX_TTS_CHARS = 800;
+-const MAX_PROMPT_CHARS = 20000;
++const MAX_TTS_CHARS = 400; // longest text read aloud per request (a tutor turn is 1-3 sentences)
+ // how long to wait for Google before giving up (per model attempt); the page itself gives up after 45 s
+ const AI_TIMEOUT_MS = Number(env("AI_TIMEOUT_MS")) || 20000;
+ const TTS_TIMEOUT_MS = Number(env("TTS_TIMEOUT_MS")) || 20000;
+@@ -143,11 +144,30 @@
+   hits.set(key, list);
+   return list.length > max;
+ }
+-function overDailyLimit(u) {
+-  const day = new Date().toISOString().slice(0, 10);
++// Checks and uses up one AI request (and, for a chat message from a trial user, one trial message) in one step.
++// No await between the check and the increment, so requests sent at the same moment cannot both pass the last free slot.
++// Saved to users.json at once, so a server restart does not reset the counts.
++// needsTrialLeft: refused when no trial message is left, without using one (a trial user's conversation opener).
++// Returns an error code, or a refund function (gives the trial message back if the AI fails).
++function useAllowance(u, countsForTrial, needsTrialLeft = false) {
++  const day = today();
+   if (!u.usage || u.usage.day !== day) u.usage = { day, count: 0 };
++  if (u.usage.count >= DAILY_LIMIT) return { error: "daily_limit" };
++  if ((countsForTrial || needsTrialLeft) && trialMessagesLeft(u) <= 0) return { error: "trial_limit" };
+   u.usage.count++;
+-  return u.usage.count > DAILY_LIMIT;
++  let slot = null;
++  if (countsForTrial) {
++    if (!u.trialUsage || u.trialUsage.day !== day) u.trialUsage = { day, count: 0 };
++    slot = u.trialUsage;
++    slot.count++;
++  }
++  save();
++  return {
++    refund() {
++      // only the same day's counter, and never below zero
++      if (slot && u.trialUsage === slot && slot.count > 0) { slot.count--; save(); }
++    },
++  };
+ }
+ 
+ // --- http helpers ---
+@@ -183,12 +203,105 @@
+ }
+ const ipOf = (req) => req.socket.remoteAddress || "local";
+ 
++// --- AI requests from the page: checked field by field; anything unexpected is refused ---
++const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
++const LANGS = ["English", "Arabic", "Russian", "German", "Spanish", "Persian", "Korean", "French", "Japanese", "Chinese"];
++const HISTORY_MAX_TURNS = 40;
++const HISTORY_MAX_CHARS = 12000; // all turns together
++const TURN_MAX = { me: 800, ai: 2000 }; // the page cuts learner messages at 800 characters
++const LINE_BAD = /[\u0000-\u001f\u007f]/; // one-line fields: no control characters at all
++const TEXT_BAD = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/; // free text: line breaks and tabs allowed
++// each task: exactly these fields, and the most output tokens its answer may use (thinking tokens included)
++const TASKS = {
++  chat: { fields: ["task", "level", "lang", "topic", "focus", "history"], maxTokens: 4096 },
++  keywords: { fields: ["task", "level", "lang", "topic"], maxTokens: 4096 },
++  lesson: { fields: ["task", "level", "lang", "title"], maxTokens: 8192 },
++  assess: { fields: ["task", "lang", "text"], maxTokens: 2048 },
++};
++const isLine = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max && !LINE_BAD.test(v);
++const isText = (v, min, max) => typeof v === "string" && v.trim().length >= min && v.length <= max && !TEXT_BAD.test(v);
++// returns a clean copy of the request, or null if anything is wrong
++function checkAsk(b) {
++  if (!b || typeof b !== "object" || Array.isArray(b)) return null;
++  const spec = Object.prototype.hasOwnProperty.call(TASKS, b.task) ? TASKS[b.task] : null;
++  if (!spec) return null;
++  const keys = Object.keys(b);
++  if (keys.length !== spec.fields.length || !spec.fields.every((f) => keys.includes(f))) return null;
++  const q = { task: b.task };
++  if ("level" in b) { if (!LEVELS.includes(b.level)) return null; q.level = b.level; }
++  if (!LANGS.includes(b.lang)) return null;
++  q.lang = b.lang;
++  if ("topic" in b) { if (!isLine(b.topic, 120)) return null; q.topic = b.topic; }
++  if ("title" in b) { if (!isLine(b.title, 80)) return null; q.title = b.title; }
++  if ("text" in b) { if (!isText(b.text, 10, 600)) return null; q.text = b.text; }
++  if ("focus" in b) {
++    if (b.focus !== null && !isLine(b.focus, 80)) return null;
++    q.focus = b.focus;
++  }
++  if ("history" in b) {
++    const h = b.history;
++    if (!Array.isArray(h) || h.length > HISTORY_MAX_TURNS) return null;
++    let total = 0;
++    q.history = [];
++    for (const x of h) {
++      if (!x || typeof x !== "object" || Array.isArray(x)) return null;
++      const k = Object.keys(x);
++      if (k.length !== 2 || !k.includes("role") || !k.includes("text")) return null;
++      if (x.role !== "me" && x.role !== "ai") return null;
++      if (!isText(x.text, 1, TURN_MAX[x.role])) return null;
++      total += x.text.length;
++      q.history.push({ role: x.role, text: x.text });
++    }
++    if (total > HISTORY_MAX_CHARS) return null;
++    // the page asks only to open a conversation (empty) or to answer the learner's message
++    if (q.history.length && q.history[q.history.length - 1].role !== "me") return null;
++  }
++  return q;
++}
++
++/* PROMPTS:start — every AI prompt. The server writes all prompts; the browser never sends prompt text.
++   index.html has an identical copy, used only inside claude.ai. Change both together (docs/bugfixes/BUG-03/test-bug03.js checks they match). */
++const PROMPTS={
++chat:q=>{
++  const t=q.history.map(h=>(h.role==="me"?"LEARNER: ":"TUTOR: ")+h.text).join("\n");
++  return `You are a warm, patient Turkish conversation tutor inside a language-learning app.
++Learner level: ${q.level} (CEFR). Learner's own language: ${q.lang}. Topic / scenario: ${q.topic}.
++${q.focus?`GRAMMAR FOCUS: "${q.focus}". Create situations where the learner naturally needs this structure, model it in your own turns, and check it carefully in corrections.`:""}
++Rules:
++- Play your role and keep the conversation moving with ONE short turn (1-3 sentences) in natural, correct Turkish suited to ${q.level}. End with a question or prompt so the learner answers.
++- For A1/A2 use very simple words and short sentences.
++- If the learner's last message has Turkish mistakes (grammar, suffixes, vowel harmony, word choice, spelling incl. ç ş ğ ı ö ü), give the corrected sentence and a one- or two-sentence explanation in ${q.lang}. If no mistakes, leave correction empty.
++- If the learner writes in another language, answer in Turkish and give them the Turkish way to say it as the correction.
++- Stay friendly; steer away from inappropriate topics.
++- Pick up to 3 useful words from YOUR reply, in dictionary form, with meanings in ${q.lang}.
++Reply ONLY with JSON: {"reply":"Turkish","translation":"reply in ${q.lang}","correction":"","explanation":"","words":[{"tr":"","meaning":""}]}
++${t?"Conversation so far:\n"+t:"The conversation has not started. Greet the learner and open the scenario."}`;
++},
++keywords:q=>`List the 10 most useful Turkish words or short phrases for a ${q.level} learner to handle this situation: "${q.topic}". Use correct dictionary forms. Give meanings in ${q.lang} and one very short example sentence in Turkish suited to ${q.level}.
++Reply ONLY with JSON: {"words":[{"tr":"","meaning":"","example":""}]}`,
++lesson:q=>`You are an expert teacher of Turkish as a foreign language. Write a short, clear lesson on "${q.title}" for a ${q.level} learner whose language is ${q.lang}.
++- explanation: 2-4 short paragraphs in ${q.lang}, plain and friendly, explaining what the structure means, when to use it and how it is formed (mention vowel harmony / consonant changes where relevant).
++- table: 4-8 rows showing forms, each with a correct Turkish example and its meaning in ${q.lang}.
++- exercises: 6 multiple-choice questions in Turkish (a sentence with ___ for the gap, or a question). Exactly ONE option must be correct in standard Turkish; make sure no distractor is also acceptable. Give a one-sentence reason in ${q.lang}.
++- tip: one memory tip in ${q.lang}.
++Write suffixes in normal lowercase Turkish letters and list their real variants (e.g. "-dı / -di / -du / -dü"). NEVER use linguistic capital-letter notation such as -DI, -lAr or -(y)Im. Double-check every Turkish sentence for correctness.
++Reply ONLY with JSON: {"explanation":["para"],"table":[{"form":"","example":"","meaning":""}],"exercises":[{"q":"","options":["","","",""],"answer":0,"why":""}],"tip":""}`,
++assess:q=>`You are an experienced examiner of Turkish as a foreign language. Estimate the CEFR level (A1, A2, B1, B2 or C1) of this short learner text, judging grammar range, accuracy, vocabulary and sentence complexity. Be fair but not generous. Feedback in ${q.lang}: two short sentences, one strength and one thing to work on.
++Learner text: """${q.text}"""
++Reply ONLY with JSON: {"level":"A2","feedback":""}`
++};
++/* PROMPTS:end */
++
++// a chat request that answers the learner's message is one trial message; everything else is not (product rule).
++// A trial user with no messages left cannot open new conversations either (otherwise the topic field could be used to chat).
++const isLearnerMessage = (q) => q.task === "chat" && q.history.length > 0;
++
+ // --- Gemini ---
+ // At most two Gemini calls per request: MODEL, then (only for a temporary problem) one retry on FALLBACK_MODEL.
+ // stillWanted() says whether the page is still waiting; if it has gone, the retry is skipped (nobody would see the answer).
+-async function askGemini(prompt, stillWanted = () => true) {
++async function askGemini(prompt, stillWanted = () => true, maxTokens = 8192) {
+   try {
+-    return await askModel(MODEL, prompt);
++    return await askModel(MODEL, prompt, maxTokens);
+   } catch (e) {
+     // retryable = overloaded, rate-limited, temporary Google error, no answer in time, connection failed (see askModelOnce)
+     // a bad request (400 etc.) is not retried: it would fail the same way and cost money
+@@ -197,12 +310,12 @@
+     await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+     if (!stillWanted()) throw e.public || e;
+     console.log(`${MODEL} unavailable, retrying once with ${retryModel}`);
+-    try { return await askModel(retryModel, prompt); } catch (e2) { throw e2.public || e2; }
++    try { return await askModel(retryModel, prompt, maxTokens); } catch (e2) { throw e2.public || e2; }
+   }
+ }
+-async function askModel(model, prompt) {
++async function askModel(model, prompt, maxTokens) {
+   try {
+-    return await askModelOnce(model, prompt);
++    return await askModelOnce(model, prompt, maxTokens);
+   } catch (e) {
+     if (e.public) throw e; // an answer from Google that was an error: already sorted out
+     // no answer within AI_TIMEOUT_MS, or the connection to Google failed
+@@ -211,7 +324,7 @@
+     throw Object.assign(new Error("gemini"), { retryable: true, public: pub });
+   }
+ }
+-async function askModelOnce(model, prompt) {
++async function askModelOnce(model, prompt, maxTokens = 8192) {
+   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+   const r = await fetch(url, {
+     signal: AbortSignal.timeout(AI_TIMEOUT_MS), // also covers reading the answer
+@@ -221,7 +334,7 @@
+       contents: [{ parts: [{ text: prompt }] }],
+       // the page always expects JSON; thinking tokens count toward maxOutputTokens, so leave room
+       generationConfig: {
+-        maxOutputTokens: 8192,
++        maxOutputTokens: maxTokens,
+         responseMimeType: "application/json",
+         ...(THINKING ? { thinkingConfig: { thinkingLevel: THINKING } } : {}),
+       },
+@@ -407,24 +520,19 @@
+     if (!hasAccess(u)) return [402, { error: "subscribe" }];
+     if (!API_KEY) return [503, { error: "no_key" }];
+     if (limited("ask:" + u.id, RATE_LIMIT)) return [429, { error: "rate_limited" }];
+-    if (overDailyLimit(u)) return [429, { error: "daily_limit" }];
+-    const { prompt, kind } = await readJson(req, 64 * 1024);
+-    if (typeof prompt !== "string" || !prompt.trim() || prompt.length > MAX_PROMPT_CHARS) {
+-      return [400, { error: "bad_prompt" }];
+-    }
+-    // trial users: only the chat messages they send count toward the daily trial limit
+-    const countsForTrial = kind === "chat" && !isPaid(u);
+-    if (countsForTrial) {
+-      if (trialMessagesLeft(u) <= 0) return [429, { error: "trial_limit" }];
+-      if (!u.trialUsage || u.trialUsage.day !== today()) u.trialUsage = { day: today(), count: 0 };
+-      u.trialUsage.count++;
+-      save();
+-    }
++    // the page sends a task and its settings, never prompt text; old-style {prompt, kind} requests are refused here
++    const q = checkAsk(await readJson(req, 48 * 1024));
++    if (!q) return [400, { error: "bad_request" }];
++    // the trial decision comes only from the checked request, never from a field the page chooses
++    const trialUser = !isPaid(u);
++    const use = useAllowance(u, trialUser && isLearnerMessage(q), trialUser && q.task === "chat");
++    if (use.error) return [429, { error: use.error }];
+     try {
+       // the page closed or gave up (its socket is gone): askGemini then skips its retry
+-      return { text: await askGemini(prompt, () => !req.socket.destroyed), trialMessagesLeft: trialMessagesLeft(u) };
++      const text = await askGemini(PROMPTS[q.task](q), () => !req.socket.destroyed, TASKS[q.task].maxTokens);
++      return { text, trialMessagesLeft: trialMessagesLeft(u) };
+     } catch (e) {
+-      if (countsForTrial) { u.trialUsage.count--; save(); } // a failed answer doesn't use up a message
++      use.refund(); // a failed answer doesn't use up a trial message
+       throw e;
+     }
+   },
+@@ -439,13 +547,18 @@
+       if (!u) return send(res, 401, { error: "login" });
+       if (!hasAccess(u)) return send(res, 402, { error: "subscribe" });
+       if (!API_KEY) return send(res, 503, { error: "no_key" });
+-      const { text, voice } = await readJson(req);
+-      const t = String(text || "").trim();
+-      if (!t || t.length > MAX_TTS_CHARS) return send(res, 400, { error: "bad_text" });
+-      const voiceName = VOICES[voice] || VOICES.female;
++      const b = await readJson(req, 8 * 1024);
++      // exactly {text, voice}; voice is "female" or "male"; at most MAX_TTS_CHARS characters
++      const keys = b && typeof b === "object" && !Array.isArray(b) ? Object.keys(b) : null;
++      if (!keys || keys.length !== 2 || !keys.includes("text") || !keys.includes("voice")) return send(res, 400, { error: "bad_request" });
++      if (b.voice !== "female" && b.voice !== "male") return send(res, 400, { error: "bad_request" });
++      const t = typeof b.text === "string" ? b.text.trim() : "";
++      if (!t || t.length > MAX_TTS_CHARS || TEXT_BAD.test(t)) return send(res, 400, { error: "bad_text" });
++      const voiceName = VOICES[b.voice];
+       if (!ttsCache.has(voiceName + "|" + t)) {
+         if (limited("tts:" + u.id, RATE_LIMIT)) return send(res, 429, { error: "rate_limited" });
+-        if (overDailyLimit(u)) return send(res, 429, { error: "daily_limit" });
++        const use = useAllowance(u, false);
++        if (use.error) return send(res, 429, { error: use.error });
+       }
+       const { type, buf } = await speakGemini(t, voiceName);
+       return send(res, 200, buf, type);
