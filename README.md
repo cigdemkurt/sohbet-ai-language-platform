@@ -28,12 +28,3 @@ Port başka bir program tarafından kullanılıyorsa farklı bir numara ver: `no
 - Sunucu varsayılan olarak sadece bu bilgisayardan erişilebilir (127.0.0.1). İnternete koyarken `.env` içinde `HOST=0.0.0.0` ve `PUBLIC_URL=https://...` ayarla.
 - Her kullanıcı günde en fazla 300 yapay zeka isteği yapabilir (`DAILY_LIMIT_PER_USER`). Bu, Gemini faturanı korur.
 
-## Ödemeler (Paddle)
-1. paddle.com'da hesap aç. Önce sandbox (deneme) hesabıyla başla.
-2. Catalog → Products: "Sohbet" ürünü oluştur, 3 fiyat ekle: aylık 10$, 3 aylık 27$, yıllık 90$ (tekrarlayan / recurring).
-3. Her fiyatın `pri_...` kodunu `.env` içindeki `PADDLE_PRICE_MONTHLY`, `PADDLE_PRICE_QUARTERLY`, `PADDLE_PRICE_YEARLY` satırlarına yaz.
-4. Developer tools → Authentication: bir client-side token (`PADDLE_CLIENT_TOKEN`) ve bir API key (`PADDLE_API_KEY`) oluştur.
-5. Developer tools → Notifications: `https://SİTENİZ/api/paddle/webhook` adresine `subscription.*` olayları için bir bildirim ekle; secret key'i `PADDLE_WEBHOOK_SECRET` satırına yaz.
-6. Checkout settings: varsayılan ödeme bağlantısı olarak sitenin adresini gir.
-7. Her şey çalışınca `PADDLE_ENV=production` yap ve canlı hesabın kodlarıyla değiştir.
-- `index.html` claude.ai içinde de çalışır; orada Claude'un kendi özelliklerini kullanır.
